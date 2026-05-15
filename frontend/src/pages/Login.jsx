@@ -1,41 +1,41 @@
-import { useState, useContext } from "react";
-import API from "../api/axios";
-import { useNavigate, Link } from "react-router-dom";
-import { AuthContext } from "../context/AuthContext";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+
+import "../styles/auth.css";
 
 const Login = () => {
 
   const navigate = useNavigate();
 
-  const { login } = useContext(AuthContext);
-
   const [formData, setFormData] = useState({
     email: "",
-    password: "",
+    password: ""
   });
 
   const handleChange = (e) => {
 
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [e.target.name]: e.target.value
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleLogin = async (e) => {
 
     e.preventDefault();
 
     try {
 
-      const res = await API.post(
-        "/auth/login",
+      const response = await axios.post(
+        "http://127.0.0.1:8000/auth/login",
         formData
       );
 
-      login(res.data.access_token);
-
-      alert("Login Successful");
+      localStorage.setItem(
+        "token",
+        response.data.access_token
+      );
 
       navigate("/dashboard");
 
@@ -46,45 +46,81 @@ const Login = () => {
   };
 
   return (
-    <div className="flex justify-center items-center h-screen">
 
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white p-8 rounded shadow-md w-96"
-      >
+    <div className="auth-container">
 
-        <h2 className="text-2xl font-bold mb-5">
-          Login
-        </h2>
+      <div className="auth-card">
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          className="w-full p-3 border mb-4"
-          onChange={handleChange}
-        />
+        <h1 className="auth-title">
+          Welcome Back
+        </h1>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          className="w-full p-3 border mb-4"
-          onChange={handleChange}
-        />
-
-        <button className="bg-blue-600 text-white w-full p-3 rounded">
-          Login
-        </button>
-
-        <p className="mt-4">
-          Don't have an account?
-          <Link to="/register" className="text-blue-600 ml-2">
-            Register
-          </Link>
+        <p className="auth-subtitle">
+          Login to your AI Forecast dashboard
         </p>
 
-      </form>
+        <form
+          onSubmit={handleLogin}
+          className="auth-form"
+        >
+
+          <div className="auth-input-group">
+
+            <label className="auth-label">
+              Email
+            </label>
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              className="auth-input"
+              onChange={handleChange}
+              required
+            />
+
+          </div>
+
+          <div className="auth-input-group">
+
+            <label className="auth-label">
+              Password
+            </label>
+
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              className="auth-input"
+              onChange={handleChange}
+              required
+            />
+
+          </div>
+
+          <button
+            type="submit"
+            className="auth-button"
+          >
+            Login
+          </button>
+
+        </form>
+
+        <div className="auth-footer">
+
+          Don't have an account?{" "}
+
+          <Link
+            to="/register"
+            className="auth-link"
+          >
+            Register
+          </Link>
+
+        </div>
+
+      </div>
 
     </div>
   );

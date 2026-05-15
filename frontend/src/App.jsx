@@ -6,6 +6,8 @@ import Dashboard from "./pages/Dashboard";
 import DatasetUpload from "./pages/DatasetUpload";
 import Forecast from "./pages/Forecast";
 import Reports from "./pages/Reports";
+import "./styles/dashboard.css";
+
 
 import ProtectedRoute from "./components/ProtectedRoute";
 

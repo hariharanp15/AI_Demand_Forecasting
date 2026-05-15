@@ -1,35 +1,49 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.database import Base, engine
+from app.routes.auth_routes import router as auth_router
+from app.routes.dataset_routes import router as dataset_router
+from app.routes.forecast_routes import router as forecast_router
 
-from app.routers.auth_router import router as auth_router
-from app.routers.dataset_router import router as dataset_router
-from app.routers.forecast_router import router as forecast_router
-from app.routers.dashboard_router import router as dashboard_router
-from app.routers.report_router import router as report_router
+app = FastAPI()
 
-Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="Advanced AI Demand Forecasting")
+# -----------------------------
+# Enable CORS
+# -----------------------------
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+
     allow_credentials=True,
+
     allow_methods=["*"],
+
     allow_headers=["*"],
 )
+
+
+# -----------------------------
+# Include Routers
+# -----------------------------
 
 app.include_router(auth_router)
 app.include_router(dataset_router)
 app.include_router(forecast_router)
-app.include_router(dashboard_router)
-app.include_router(report_router)
 
+
+# -----------------------------
+# Home Route
+# -----------------------------
 
 @app.get("/")
 def home():
+
     return {
-        "message": "Advanced AI Demand Forecasting API Running"
+        "message": "AI Forecast API Running"
     }

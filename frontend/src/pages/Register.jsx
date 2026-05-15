@@ -1,32 +1,37 @@
 import { useState } from "react";
-import API from "../api/axios";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+
+import "../styles/auth.css";
 
 const Register = () => {
 
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    username: "",
+    name: "",
     email: "",
-    password: "",
+    password: ""
   });
 
   const handleChange = (e) => {
 
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [e.target.name]: e.target.value
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleRegister = async (e) => {
 
     e.preventDefault();
 
     try {
 
-      await API.post("/auth/register", formData);
+      await axios.post(
+        "http://127.0.0.1:8000/auth/register",
+        formData
+      );
 
       alert("Registration Successful");
 
@@ -39,46 +44,98 @@ const Register = () => {
   };
 
   return (
-    <div className="flex justify-center items-center h-screen">
 
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white p-8 rounded shadow-md w-96"
-      >
+    <div className="auth-container">
 
-        <h2 className="text-2xl font-bold mb-5">
-          Register
-        </h2>
+      <div className="auth-card">
 
-        <input
-          type="text"
-          name="username"
-          placeholder="Username"
-          className="w-full p-3 border mb-4"
-          onChange={handleChange}
-        />
+        <h1 className="auth-title">
+          Create Account
+        </h1>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          className="w-full p-3 border mb-4"
-          onChange={handleChange}
-        />
+        <p className="auth-subtitle">
+          Join the AI Demand Forecasting platform
+        </p>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          className="w-full p-3 border mb-4"
-          onChange={handleChange}
-        />
+        <form
+          onSubmit={handleRegister}
+          className="auth-form"
+        >
 
-        <button className="bg-green-600 text-white w-full p-3 rounded">
-          Register
-        </button>
+          <div className="auth-input-group">
 
-      </form>
+            <label className="auth-label">
+              Name
+            </label>
+
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter your name"
+              className="auth-input"
+              onChange={handleChange}
+              required
+            />
+
+          </div>
+
+          <div className="auth-input-group">
+
+            <label className="auth-label">
+              Email
+            </label>
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              className="auth-input"
+              onChange={handleChange}
+              required
+            />
+
+          </div>
+
+          <div className="auth-input-group">
+
+            <label className="auth-label">
+              Password
+            </label>
+
+            <input
+              type="password"
+              name="password"
+              placeholder="Create password"
+              className="auth-input"
+              onChange={handleChange}
+              required
+            />
+
+          </div>
+
+          <button
+            type="submit"
+            className="auth-button"
+          >
+            Register
+          </button>
+
+        </form>
+
+        <div className="auth-footer">
+
+          Already have an account?{" "}
+
+          <Link
+            to="/"
+            className="auth-link"
+          >
+            Login
+          </Link>
+
+        </div>
+
+      </div>
 
     </div>
   );

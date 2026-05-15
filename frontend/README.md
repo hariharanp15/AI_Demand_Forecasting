@@ -1,4 +1,6 @@
-AI Demand Forecasting System
+AI Demand Forecasting System 
+----------------------------
+
 
 An AI-powered Demand Forecasting web application that predicts future product demand using historical sales data and provides analytics through an interactive dashboard.
 

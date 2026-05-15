@@ -1,6 +1,6 @@
 import pandas as pd
-from sklearn.linear_model import LinearRegression
 import numpy as np
+from sklearn.linear_model import LinearRegression
 
 
 class ForecastService:
@@ -10,21 +10,29 @@ class ForecastService:
 
         df = pd.read_csv(filepath)
 
-        df.columns = [col.lower() for col in df.columns]
-
+        # Ensure sales column exists
         if "sales" not in df.columns:
-            raise Exception("Sales column missing")
+            raise Exception("CSV must contain 'sales' column")
 
-        df["index"] = np.arange(len(df))
-
-        X = df[["index"]]
+        # Training data
+        X = np.array(range(len(df))).reshape(-1, 1)
         y = df["sales"]
 
         model = LinearRegression()
         model.fit(X, y)
 
-        future_index = np.array([[len(df) + 1]])
+        # Predict next 6 months
+        future_months = 6
 
-        prediction = model.predict(future_index)
+        predictions = []
 
-        return float(prediction[0])
+        for i in range(len(df), len(df) + future_months):
+
+            predicted_value = model.predict([[i]])[0]
+
+            predictions.append({
+                "month": f"Month {i + 1}",
+                "sales": round(float(predicted_value), 2)
+            })
+
+        return predictions

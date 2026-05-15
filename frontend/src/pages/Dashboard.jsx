@@ -1,69 +1,165 @@
-import Navbar from "../components/Navbar";
-import Sidebar from "../components/Sidebar";
-import SalesChart from "../components/SalesChart";
+import MainLayout from "../layouts/MainLayout";
+
+import StatCard from "../components/StatCard";
+
+import {
+  MdTrendingUp,
+  MdAttachMoney,
+  MdInventory,
+  MdAnalytics,
+} from "react-icons/md";
+
+import {
+  ResponsiveContainer,
+  LineChart,
+  Line,
+  CartesianGrid,
+  XAxis,
+  YAxis,
+  Tooltip,
+  BarChart,
+  Bar,
+  AreaChart,
+  Area,
+} from "recharts";
 
 const Dashboard = () => {
   const salesData = [
-    { month: "Jan", sales: 400 },
-    { month: "Feb", sales: 700 },
-    { month: "Mar", sales: 900 },
-    { month: "Apr", sales: 1200 },
+    { month: "Sep", sales: 40000 },
+    { month: "Oct", sales: 50000 },
+    { month: "Nov", sales: 55000 },
+    { month: "Dec", sales: 65000 },
+    { month: "Jan", sales: 76000 },
+    { month: "Feb", sales: 82000 },
+  ];
+
+  const productData = [
+    { name: "Laptop", value: 450 },
+    { name: "Mobile", value: 320 },
+    { name: "TV", value: 220 },
+    { name: "Watch", value: 180 },
+    { name: "Camera", value: 150 },
+  ];
+
+  const growthData = [
+    { month: "Sep", users: 200 },
+    { month: "Oct", users: 350 },
+    { month: "Nov", users: 500 },
+    { month: "Dec", users: 800 },
+    { month: "Jan", users: 1200 },
+    { month: "Feb", users: 1600 },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <Navbar />
+    <MainLayout>
+      <div className="dashboard-header">
+        <div>
+          <h1 className="page-title">
+            Dashboard
+          </h1>
 
-      <div className="flex">
-        <Sidebar />
-
-        <main className="p-8 w-full">
-          <header className="mb-8">
-            <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight">
-              Dashboard Analytics
-            </h1>
-            <p className="text-slate-500">Welcome back! Here is what's happening today.</p>
-          </header>
-
-          {/* Stats Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <StatCard title="Total Sales" value="₹1,20,000" color="text-blue-600" />
-            <StatCard title="Forecast Accuracy" value="92%" color="text-emerald-600" />
-            <StatCard title="Top Product" value="Laptop" color="text-purple-600" />
-            <StatCard title="Predictions" value="3500" color="text-orange-600" />
-          </div>
-
-          {/* Chart Section */}
-          <div className="bg-white p-6 shadow-sm border border-slate-200 rounded-xl">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-bold text-slate-800">
-                Monthly Sales Trends
-              </h2>
-              <span className="text-xs font-medium px-2.5 py-0.5 rounded bg-blue-100 text-blue-800">
-                Live Data
-              </span>
-            </div>
-            
-            <div className="h-80 w-full">
-               <SalesChart data={salesData} />
-            </div>
-          </div>
-        </main>
+          <p className="page-subtitle">
+            Welcome back to your AI analytics platform
+          </p>
+        </div>
       </div>
-    </div>
+
+      <div className="stats-grid">
+        <StatCard
+          title="Total Revenue"
+          value="₹2.3Cr"
+          icon={<MdAttachMoney size={34} />}
+          gradient="pink-gradient"
+        />
+
+        <StatCard
+          title="Forecast Accuracy"
+          value="96%"
+          icon={<MdAnalytics size={34} />}
+          gradient="dark-card"
+        />
+
+        <StatCard
+          title="Products"
+          value="24"
+          icon={<MdInventory size={34} />}
+          gradient="dark-card"
+        />
+
+        <StatCard
+          title="Revenue Growth"
+          value="+32%"
+          icon={<MdTrendingUp size={34} />}
+          gradient="blue-gradient"
+        />
+      </div>
+
+      <div className="chart-grid">
+        <div className="chart-card">
+          <h2>Monthly Sales Trends</h2>
+
+          <ResponsiveContainer width="100%" height={320}>
+            <LineChart data={salesData}>
+              <CartesianGrid stroke="#1F2937" />
+              <XAxis dataKey="month" stroke="#94A3B8" />
+              <YAxis stroke="#94A3B8" />
+              <Tooltip />
+
+              <Line
+                type="monotone"
+                dataKey="sales"
+                stroke="#C084FC"
+                strokeWidth={4}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="chart-card">
+          <h2>Top Products</h2>
+
+          <ResponsiveContainer width="100%" height={320}>
+            <BarChart data={productData}>
+              <CartesianGrid stroke="#1F2937" />
+              <XAxis dataKey="name" stroke="#94A3B8" />
+              <YAxis stroke="#94A3B8" />
+              <Tooltip />
+
+              <Bar
+                dataKey="value"
+                fill="#EC4899"
+                radius={[10, 10, 0, 0]}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      <div className="chart-card mt">
+        <h2>User Growth Analytics</h2>
+
+        <ResponsiveContainer width="100%" height={350}>
+          <AreaChart data={growthData}>
+            <CartesianGrid stroke="#1F2937" />
+
+            <XAxis dataKey="month" stroke="#94A3B8" />
+
+            <YAxis stroke="#94A3B8" />
+
+            <Tooltip />
+
+            <Area
+              type="monotone"
+              dataKey="users"
+              stroke="#8B5CF6"
+              fill="#8B5CF6"
+              fillOpacity={0.3}
+            />
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+    </MainLayout>
   );
 };
-
-/* Helper component for the Metric Cards */
-const StatCard = ({ title, value, color }) => (
-  <div className="bg-white p-6 shadow-sm border border-slate-100 rounded-xl hover:shadow-md transition-shadow duration-200">
-    <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">
-      {title}
-    </h2>
-    <p className={`text-3xl font-bold ${color}`}>
-      {value}
-    </p>
-  </div>
-);
 
 export default Dashboard;

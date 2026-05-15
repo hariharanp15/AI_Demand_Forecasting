@@ -3,6 +3,17 @@
 @tailwind utilities;
 
 body {
-  background-color: #f3f4f6;
-  font-family: Arial, sans-serif;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #070b1a;
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6d28d9;
+  border-radius: 10px;
 }

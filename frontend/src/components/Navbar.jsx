@@ -1,12 +1,20 @@
 const Navbar = () => {
-
-    return (
-      <div className="bg-blue-600 text-white p-4 shadow-md">
-        <h1 className="text-2xl font-bold">
+  return (
+    <div className="navbar">
+      <div>
+        <h2 className="navbar-title">
           AI Demand Forecasting
-        </h1>
+        </h2>
+
+        <p className="navbar-subtitle">
+          Smart analytics dashboard
+        </p>
       </div>
-    );
-  };
-  
-  export default Navbar;
+
+      <div className="profile-section">
+      </div>
+    </div>
+  );
+};
+
+export default Navbar;
